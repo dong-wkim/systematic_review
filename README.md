@@ -1,11 +1,15 @@
-<a href="../systematic_review/README.md"><img src="https://img.shields.io/badge/1-Systematic_Review-black?style=for-the-badge"/></a>
-<a href="../data_collection/README.md"><img src="https://img.shields.io/badge/2-Data_Collection-black?style=for-the-badge" /></a>
-<a href="../meta-analysis/README.md"><img src="https://img.shields.io/badge/3-Meta_Analysis-black?style=for-the-badge" /></a>
-<a href="../manuscript/README.md"><img src="https://img.shields.io/badge/4-Manuscript-black?style=for-the-badge" /></a>
+#!git remote set-url origin git@github.com:dong-wkim/meta-analysis.git
 
 
 # Systematic Review
 
+```python
+!git remote set-url origin git@github.com:dong-wkim/systematic_review.git
+```
+
+```python
+!git add -A;git commit -m "Update";git push
+```
 
 Template repository for performing systematic literature reviews, including protocol development and registration, search strategy building and translation, literature search, deduplication of search results, title and abstract screening, and full-text screening.
 
