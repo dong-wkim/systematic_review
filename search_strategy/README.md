@@ -1,8 +1,26 @@
+## Search strategy
+
 ```python
-import 
+import ipywidgets as widgets
+from IPython.display import display
+
+text = widgets.Textarea(placeholder = "Enter the search strategy", layout = {"height": "100px", "width": "80%"})
+
+
+button = widgets.Button(description = "Save")
+
+def save(b):
+    query = text.value
+    with open("./search_strategy.txt", "w") as f:
+        f.write(query)
+
+button.on_click(save)
+display(text, button)
 ```
 
 ```python
+import pandas as pd
+
 population = f"""(("pediatric"[tiab] OR "paediatric"[tiab] OR "adolescent"[tia) OR ("revision"[tiab] OR "repair"[tiab]))"""
 acl = f"""("anterior cruciate ligament"[mh] OR "anterior cruciate ligament"[tiab] OR "anterior cruciate ligament reconstruction"[tiab] OR "acl"[tiab])"""
 rct = f"""("randomized controlled trial"[pt] OR "randomized controlled trial"[tiab] OR "randomised controlled trial"[tiab])"""
@@ -30,7 +48,7 @@ df = pd.DataFrame({
     "Tibialis": [f"NOT {population}", f"{acl}", f"{ta}", f"{outcomes}", f"{study_design}"], # f"{pm_ta}", f"{em_ta}", f"{wos_ta}"],
 })
 
-df.to_csv("./data/search_strategies_1.csv", encoding = "utf-8")
+df.to_csv("../data/search_strategies.csv", encoding = "utf-8")
 from IPython.display import Markdown, display
 display(Markdown(df.to_markdown(index = False)))
 ```
