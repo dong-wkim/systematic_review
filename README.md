@@ -19,6 +19,3 @@ Template repository for performing systematic literature reviews, including prot
 - [Search](./search/README.md)
 - [Deduplication](./deduplication/README.md)
 - [Screening](./screening/README.md)
-
-
-## Search
