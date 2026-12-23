@@ -52,8 +52,8 @@ S = f"{rcts} NOT {reviews}"
 ```python
 query = f"{I} AND {C}"
 reviews = f"{I} AND {C} AND {reviews}"
-rcts = f"{I} AND {C} AND {rct}"
-print(query)
+rcts = f"{I} AND {C} AND {rcts}"
+print(reviews)
 ```
 
 ```python

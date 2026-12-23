@@ -140,11 +140,6 @@ def pubmed(directory, filename):
 ```
 
 ```python
-authors = df["authors"].astype("string").str.strip("[]").str.replace("'", "", regex = False)
-print(authors)
-```
-
-```python
 df = pubmed("network_meta-analysis", "query")
 df = pubmed("network_meta-analysis", "reviews")
 df = pubmed("network_meta-analysis", "rcts")
