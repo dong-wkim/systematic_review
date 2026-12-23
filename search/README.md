@@ -1,15 +1,22 @@
 # Search
 
 ```python
-import ssl
-import certifi
-import xml.etree.ElementTree as ET
-import pandas as pd
-from Bio import Entrez, Medline
-```
-
-```python
-def search(query):
+def pubmed(directory, filename):
+    import ssl
+    import certifi
+    import xml.etree.ElementTree as ET
+    import pandas as pd
+    from Bio import Entrez, Medline
+    from pathlib import Path
+    input_directory = Path(f"../search_strategy/data/{directory}")
+    input_filepath = input_directory / f"{filename}.txt"
+    
+    output_directory = Path(f"./data/{directory}")
+    output_directory.mkdir(parents = True, exist_ok = True)
+    output_filepath = output_directory / f"{filename}.csv"
+    
+    query = input_filepath.read_text(encoding = "utf-8")
+    
     ssl._create_default_https_context = lambda: ssl.create_default_context(
         cafile=certifi.where()
     )
@@ -126,13 +133,19 @@ def search(query):
         "language": df["language"]
     })
 
-    print(df.head())
+    df["authors"] = df["authors"].astype("string").str.strip("[]").str.replace("'", "", regex = False)
+    
+    df.to_csv(output_filepath, encoding = "utf-8", index = False)
     return df
-    df.to_csv("./search.csv")
 ```
 
 ```python
-df = search(f"""("anterior cruciate ligament"[mh] OR "anterior cruciate ligament reconstruction"[tiab]) AND
-("bone-patellar tendon-bone"[tiab] OR "patellar tendon"[tiab] OR "bptb"[tiab]) AND
-("review"[pt] OR "review"[tiab] OR "systematic review"[pt] OR "systematic review"[tiab] OR "meta-analysis"[pt] OR "meta-analysis"[tiab])""")
+authors = df["authors"].astype("string").str.strip("[]").str.replace("'", "", regex = False)
+print(authors)
+```
+
+```python
+df = pubmed("network_meta-analysis", "query")
+df = pubmed("network_meta-analysis", "reviews")
+df = pubmed("network_meta-analysis", "rcts")
 ```
