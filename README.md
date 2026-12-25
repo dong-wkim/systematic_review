@@ -49,7 +49,7 @@ def search_strategy(directory = "./data/", filename = "query"):
 ```
 
 ```python
-search_strategy("network_meta-analysis", "reviews")
+search_strategy("journals", "reviews")
 ```
 
 ## Search
@@ -140,8 +140,11 @@ def pubmed(directory, filename):
           .loc[:, ["pmid", "abstract"]]
     )
     df = df.merge(abstracts, on = "pmid", how = "left")
-    df["year"] = df["PubDate"].str.extract(r"(\d{4})")
 
+    data = df.copy()
+    
+    df["year"] = df["PubDate"].str.extract(r"(\d{4})")
+    
     df = df.rename(columns = {
     	"id" : "id",
     	"pmid" : "pmid",
@@ -177,8 +180,6 @@ def pubmed(directory, filename):
 
     df["id"] = range(1, len(df)+1)
 
-    
-
     df["authors"] = df["authors"].astype("string").str.strip("[]").str.replace("'", "", regex = False)
     authors = df["authors"].str.replace(r"([A-Z].*?)\s([A-Z].*?),*", r"\g<1>,", regex = True)
     first_author = authors.str.replace(r"([A-Z].*?)\s([A-Z].*?),*(.*)", r"\g<1>", regex = True)
@@ -211,17 +212,26 @@ def pubmed(directory, filename):
         "language": df["language"]
     })
 
-    df["language"] = df["language"].astype("string").str.strip("[]")
+    df["language"] = df["language"].astype("string").str.strip("[]").str.replace("'", "")
     df["url"] = "https://doi.org/" + df["doi"]
     df.to_csv(csv_filepath, encoding = "utf-8", index = False)
     df.to_excel(xlsx_filepath, index = False)
+    data.to_csv(f"./data/search/{directory}_original.csv", encoding = "utf-8", index = False)
     return df
 ```
 
 ```python
-df = pubmed("network_meta-analysis", "reviews")
+df = pubmed("journals", "reviews")
 ```
 
 ```python
-df.head()
+journals = df["journal"].value_counts()
+```
+
+```python
+journals.head(10)
+```
+
+```python
+
 ```

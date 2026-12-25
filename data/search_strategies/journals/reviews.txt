@@ -1,0 +1,1 @@
+("anterior cruciate ligament"[tiab]) AND ("Review"[pt] OR "Systematic Review"[pt] OR "Meta-Analysis"[pt])
